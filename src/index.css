@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: dark; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-ink-950 text-ink-100 antialiased font-sans;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, rgba(245,179,68,0.06), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(68,127,245,0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply tracking-tight; }
+  ::selection { background: rgba(245, 179, 68, 0.3); }
+}
+
+@layer components {
+  .card { @apply rounded-2xl bg-ink-900/70 border border-ink-700/60 backdrop-blur-sm; }
+  .card-hover { @apply transition-colors hover:border-ink-600; }
+  .btn { @apply inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition; }
+  .btn-primary { @apply btn bg-north-500 text-ink-950 hover:bg-north-400; }
+  .btn-ghost { @apply btn border border-ink-700 text-ink-100 hover:bg-ink-800; }
+  .btn-danger { @apply btn border border-red-900/50 text-red-300 hover:bg-red-900/20; }
+  .input { @apply w-full rounded-lg bg-ink-900 border border-ink-700 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-400 focus:outline-none focus:border-north-500/60 focus:ring-2 focus:ring-north-500/20; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium border; }
+  .label { @apply block text-xs font-medium uppercase tracking-wider text-ink-300 mb-1.5; }
+  .section-title { @apply text-xs font-semibold uppercase tracking-[0.18em] text-ink-300; }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2d37; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3e4a; }
